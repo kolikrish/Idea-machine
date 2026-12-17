@@ -87,13 +87,15 @@ export function ReleaseKitView({
   };
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 pt-2 pb-12">
+    <div className="w-full max-w-[1440px] mx-auto px-3.5 sm:px-8 pt-2 pb-12">
       {/* Compact, well-aligned prompt summary header */}
-      <div className="rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB]/80 p-4 sm:p-5 mb-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-2.5">
-          <div className="flex items-center gap-3 min-w-0">
-            <PurpleOrb size="sm" isSpinning={isLoading} />
-            <div className="flex flex-wrap items-center gap-2">
+      <div className="rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB]/80 p-3.5 sm:p-5 mb-4 sm:mb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2.5">
+          <div className="flex items-start sm:items-center gap-3 min-w-0">
+            <div className="shrink-0">
+              <PurpleOrb size="sm" isSpinning={isLoading} />
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F3E8FF] text-[#6D28D9] px-3 py-1 text-[12px] font-semibold">
                 {isSong ? <Music className="w-3.5 h-3.5" /> : <Film className="w-3.5 h-3.5" />}
                 {isSong ? 'Song Release' : 'Film / Video'}
@@ -107,12 +109,12 @@ export function ReleaseKitView({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
             <button
               type="button"
               onClick={onToggleStar}
               title={thread.starred ? 'Remove from Saved Kits' : 'Save Kit'}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-[12.5px] sm:text-[13px] font-medium transition-colors cursor-pointer ${
                 thread.starred
                   ? 'border-[#C4B5FD] bg-[#F5F3FF] text-[#6D28D9]'
                   : 'border-[#E5E7EB] bg-white text-[#374151] hover:bg-[#F3F4F6]'
@@ -126,7 +128,7 @@ export function ReleaseKitView({
               type="button"
               onClick={onRegenerate}
               disabled={isLoading}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white hover:bg-[#F3F4F6] px-3.5 py-2 text-[13px] font-medium text-[#374151] disabled:opacity-50 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white hover:bg-[#F3F4F6] px-3 py-2 text-[12.5px] sm:text-[13px] font-medium text-[#374151] disabled:opacity-50 transition-colors cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
               <span>Regenerate</span>
@@ -135,7 +137,7 @@ export function ReleaseKitView({
             <button
               type="button"
               onClick={onOpenShare}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#DDD6FE] bg-[#FAF5FF] hover:bg-[#F3E8FF] px-3.5 py-2 text-[13px] font-medium text-[#6D28D9] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#DDD6FE] bg-[#FAF5FF] hover:bg-[#F3E8FF] px-3 py-2 text-[12.5px] sm:text-[13px] font-medium text-[#6D28D9] transition-colors cursor-pointer"
             >
               <Share2 className="w-3.5 h-3.5" />
               <span>Share</span>
@@ -144,10 +146,10 @@ export function ReleaseKitView({
             <button
               type="button"
               onClick={onCopyFullKit}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F1117] hover:bg-[#1F2937] px-4 py-2 text-[13px] font-medium text-white shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0F1117] hover:bg-[#1F2937] px-3.5 py-2 text-[12.5px] sm:text-[13px] font-medium text-white shadow-xs transition-colors cursor-pointer"
             >
               {fullKitCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{fullKitCopied ? 'Copied Kit' : 'Copy Full Kit'}</span>
+              <span>{fullKitCopied ? 'Copied Kit' : 'Copy Kit'}</span>
             </button>
           </div>
         </div>
@@ -206,7 +208,7 @@ export function ReleaseKitView({
                   <div
                     key={`${item.title}-${index}`}
                     onClick={() => onSelectTitle(index)}
-                    className={`group rounded-xl border p-4 flex items-start justify-between gap-4 transition-all cursor-pointer ${
+                    className={`group rounded-xl border p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 transition-all cursor-pointer ${
                       isSelected
                         ? 'border-[#8B5CF6] bg-[#FAF5FF]/75 shadow-[0_2px_14px_rgba(124,58,237,0.08)]'
                         : 'border-[#E5E7EB] bg-[#F9FAFB]/70 hover:bg-white hover:border-[#D1D5DB]'
@@ -248,7 +250,7 @@ export function ReleaseKitView({
                         e.stopPropagation();
                         copyText(copyId, item.title);
                       }}
-                      className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#F3F4F6] px-3 py-1.5 text-[12.5px] font-medium text-[#374151] transition-colors cursor-pointer"
+                      className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#F3F4F6] px-3 py-1.5 text-[12.5px] font-medium text-[#374151] transition-colors cursor-pointer self-end sm:self-start"
                     >
                       {isCopied ? (
                         <>
@@ -269,8 +271,8 @@ export function ReleaseKitView({
           </section>
 
           {/* Section 2: YouTube Description Editor */}
-          <section className="rounded-2xl border border-[#E5E7EB] bg-white p-5 sm:p-6 shadow-[0_2px_14px_rgba(17,24,39,0.03)] flex flex-col">
-            <div className="flex items-center justify-between gap-2 mb-3.5">
+          <section className="rounded-2xl border border-[#E5E7EB] bg-white p-4 sm:p-6 shadow-[0_2px_14px_rgba(17,24,39,0.03)] flex flex-col">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
               <div>
                 <h2 className="text-[15.5px] font-semibold text-[#111827]">YouTube Description</h2>
                 <p className="text-[13px] text-[#4B5563] mt-0.5">
@@ -346,7 +348,7 @@ export function ReleaseKitView({
                 </button>
               ))}
             </div>
-            <form onSubmit={handleRefineSubmit} className="flex items-center gap-2.5">
+            <form onSubmit={handleRefineSubmit} className="flex items-center gap-2">
               <input
                 id="refine-kit-input"
                 name="refineInstruction"
@@ -354,12 +356,12 @@ export function ReleaseKitView({
                 value={refineInput}
                 onChange={(e) => setRefineInput(e.target.value)}
                 placeholder="Ask AI to tweak titles, description tone, or hashtags..."
-                className="flex-1 bg-[#F9FAFB] border border-[#E5E7EB] rounded-xl px-3.5 py-2.5 text-[14px] text-[#111827] placeholder:text-[#6B7280] focus:outline-none focus:bg-white focus:border-[#A78BFA]"
+                className="min-w-0 flex-1 bg-[#F9FAFB] border border-[#E5E7EB] rounded-xl px-3.5 py-2.5 text-[14px] text-[#111827] placeholder:text-[#6B7280] focus:outline-none focus:bg-white focus:border-[#A78BFA]"
               />
               <button
                 type="submit"
                 disabled={!refineInput.trim() || isLoading}
-                className="w-10 h-10 rounded-xl bg-[#0F1117] hover:bg-[#1F2937] disabled:bg-[#E5E7EB] text-white disabled:text-[#9CA3AF] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-10 h-10 shrink-0 rounded-xl bg-[#0F1117] hover:bg-[#1F2937] disabled:bg-[#E5E7EB] text-white disabled:text-[#9CA3AF] flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Refine release kit"
               >
                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowUp className="w-4 h-4" />}

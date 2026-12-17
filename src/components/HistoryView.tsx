@@ -37,7 +37,7 @@ export function HistoryView({
   });
 
   return (
-    <div className="w-full max-w-[1260px] mx-auto px-5 sm:px-8 pt-4 pb-16">
+    <div className="w-full max-w-[1260px] mx-auto px-3.5 sm:px-8 pt-4 pb-16">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
         <div>
           <h1 className="font-display text-[26px] text-[#111827]">{title}</h1>
@@ -80,7 +80,7 @@ export function HistoryView({
               <div
                 key={thread.id}
                 onClick={() => onOpenThread(thread.id)}
-                className="group rounded-2xl border border-[#ECEEF2] bg-white hover:border-[#DDD6FE] hover:shadow-[0_6px_22px_rgba(124,58,237,0.06)] p-4 flex items-start justify-between gap-4 transition-all cursor-pointer"
+                className="group rounded-2xl border border-[#ECEEF2] bg-white hover:border-[#DDD6FE] hover:shadow-[0_6px_22px_rgba(124,58,237,0.06)] p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 transition-all cursor-pointer"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 mb-1.5">
@@ -108,7 +108,7 @@ export function HistoryView({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
+                <div className="flex items-center justify-end gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
                   <button
                     type="button"
                     onClick={() => onShareThread(thread)}

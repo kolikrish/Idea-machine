@@ -14,11 +14,11 @@ interface ExampleCardsProps {
 
 export function ExampleCards({ onSelectExample }: ExampleCardsProps) {
   return (
-    <section className="w-full mt-9">
+    <section className="w-full mt-6 sm:mt-9">
       <h2 className="text-[11.5px] font-semibold tracking-[0.07em] uppercase text-[#4B5563] mb-3 px-0.5">
         Get started with an example below
       </h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
         {EXAMPLE_PROMPTS.map((item) => {
           const Icon = ICON_MAP[item.iconName];
           return (
@@ -26,7 +26,7 @@ export function ExampleCards({ onSelectExample }: ExampleCardsProps) {
               key={item.id}
               type="button"
               onClick={() => onSelectExample(item)}
-              className="group text-left rounded-[16px] border border-[#ECEEF2] bg-[#F9FAFB] hover:bg-white hover:border-[#DDD6FE] hover:shadow-[0_8px_24px_rgba(124,58,237,0.06)] p-4 min-h-[124px] flex flex-col justify-between transition-all cursor-pointer"
+              className="group text-left rounded-[16px] border border-[#ECEEF2] bg-[#F9FAFB] hover:bg-white hover:border-[#DDD6FE] hover:shadow-[0_8px_24px_rgba(124,58,237,0.06)] p-3.5 sm:p-4 min-h-[86px] sm:min-h-[124px] flex flex-col justify-between transition-all cursor-pointer"
             >
               <p className="text-[13.5px] leading-[1.5] text-[#374151] group-hover:text-[#111827] font-medium">
                 {item.prompt}

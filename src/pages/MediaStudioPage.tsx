@@ -38,7 +38,7 @@ export function MediaStudioPage({
 
   return (
     <div className="flex-1">
-      <div className="max-w-[1260px] mx-auto px-5 sm:px-8 pt-2 pb-1">
+      <div className="max-w-[1260px] mx-auto px-3.5 sm:px-8 pt-2 pb-1">
         <div className="rounded-2xl border border-[#ECEEF2] bg-[#FAF5FF]/60 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-[13px] text-[#581C87]">
             <Icon className="w-4 h-4 text-[#7C3AED]" />

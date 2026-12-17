@@ -123,7 +123,7 @@ export function PromptComposer({
         )}
 
         {/* Bottom toolbar matching reference card */}
-        <div className="px-3.5 pb-3 pt-1.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="px-3 sm:px-3.5 pb-3 pt-1.5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-2">
           <div className="flex flex-wrap items-center gap-2">
             {/* Attach button */}
             <button
@@ -184,7 +184,7 @@ export function PromptComposer({
               </button>
 
               {styleMenuOpen && (
-                <div className="absolute left-0 bottom-full mb-2 w-52 rounded-xl border border-[#E5E7EB] bg-white shadow-[0_12px_32px_rgba(17,24,39,0.12)] p-1 z-30">
+                <div className="absolute left-0 sm:left-0 bottom-full mb-2 w-52 max-w-[calc(100vw-48px)] rounded-xl border border-[#E5E7EB] bg-white shadow-[0_12px_32px_rgba(17,24,39,0.12)] p-1 z-30">
                   {WRITING_STYLES.map((style) => (
                     <button
                       key={style}
@@ -208,7 +208,7 @@ export function PromptComposer({
           </div>
 
           {/* Right: Purple toggle switch (SEO Boost) + Submit button */}
-          <div className="flex items-center gap-3 ml-auto">
+          <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto sm:ml-auto pt-2 sm:pt-0 border-t border-[#F3F4F6] sm:border-t-0">
             <button
               type="button"
               onClick={onToggleSeoBoost}

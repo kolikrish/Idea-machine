@@ -4,8 +4,8 @@ interface PurpleOrbProps {
 }
 
 export function PurpleOrb({ size = 'lg', isSpinning = false }: PurpleOrbProps) {
-  const dimensions = size === 'lg' ? 'w-[74px] h-[74px]' : 'w-9 h-9';
-  const haloDimensions = size === 'lg' ? 'w-[96px] h-[96px]' : 'w-12 h-12';
+  const dimensions = size === 'lg' ? 'w-[60px] h-[60px] sm:w-[74px] sm:h-[74px]' : 'w-9 h-9';
+  const haloDimensions = size === 'lg' ? 'w-[80px] h-[80px] sm:w-[96px] sm:h-[96px]' : 'w-12 h-12';
 
   return (
     <div className="relative inline-flex items-center justify-center select-none" aria-hidden="true">

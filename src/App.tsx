@@ -33,6 +33,7 @@ export function App() {
   const [seoBoost, setSeoBoost] = useState(true);
 
   // UI state
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -197,8 +198,10 @@ export function App() {
   };
 
   return (
-    <div className="h-screen w-full overflow-hidden bg-white text-[#111827] flex">
+    <div className="h-dvh w-full overflow-hidden bg-white text-[#111827] flex">
       <SidebarRail
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
         onOpenSettings={() => setSettingsOpen(true)}
         onOpenHelp={() => setHelpOpen(true)}
         onShareActive={() => {
@@ -210,9 +213,10 @@ export function App() {
         historyCount={threads.length}
       />
 
-      <div className="flex-1 min-w-0 flex flex-col h-screen bg-white">
+      <div className="flex-1 min-w-0 flex flex-col h-dvh bg-white">
         <TopHeader
           settings={settings}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
           onSelectModel={(modelId) => setSettings((prev) => ({ ...prev, selectedModel: modelId }))}
           onOpenSearch={() => void navigate('/recent')}
           onOpenShare={activeRouteThread ? () => setShareThread(activeRouteThread) : undefined}

@@ -114,8 +114,8 @@ export function ShareModal({ open, thread, onClose }: ShareModalProps) {
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 backdrop-blur-[2px] p-4">
-      <div className="w-full max-w-[540px] rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_24px_64px_rgba(17,24,39,0.18)] overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 backdrop-blur-[2px] p-3 sm:p-4">
+      <div className="w-full max-w-[540px] max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_24px_64px_rgba(17,24,39,0.18)]">
         <div className="px-5 py-4 border-b border-[#ECEEF2] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-[#F3E8FF] text-[#7C3AED] flex items-center justify-center">

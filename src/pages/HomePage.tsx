@@ -50,13 +50,13 @@ export function HomePage({
   onSelectExample,
 }: HomePageProps) {
   return (
-    <div className="flex-1 flex flex-col items-center justify-center px-5 sm:px-8 pb-12 pt-4">
+    <div className="flex-1 flex flex-col items-center justify-start sm:justify-center px-3.5 sm:px-8 pb-10 pt-6 sm:pt-4">
       <div className="w-full max-w-[960px] mx-auto flex flex-col items-center">
-        <div className="mb-5">
+        <div className="mb-4 sm:mb-5">
           <PurpleOrb size="lg" isSpinning={isLoading} />
         </div>
 
-        <h1 className="text-center font-display text-[32px] sm:text-[42px] leading-[1.18] font-normal text-[#111827] mb-7">
+        <h1 className="text-center font-display text-[28px] sm:text-[42px] leading-[1.18] font-normal text-[#111827] mb-5 sm:mb-7">
           <span className="block">
             {getTimeGreeting()}, {userName}
           </span>

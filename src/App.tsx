@@ -198,7 +198,7 @@ export function App() {
   };
 
   return (
-    <div className="h-dvh w-full overflow-hidden bg-white text-[#111827] flex">
+    <div className="h-dvh w-full overflow-hidden bg-white dark:bg-[#09090B] text-[#111827] dark:text-[#F9FAFB] flex">
       <SidebarRail
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
@@ -213,7 +213,7 @@ export function App() {
         historyCount={threads.length}
       />
 
-      <div className="flex-1 min-w-0 flex flex-col h-dvh bg-white">
+      <div className="flex-1 min-w-0 flex flex-col h-dvh bg-white dark:bg-[#09090B]">
         <TopHeader
           settings={settings}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
@@ -226,16 +226,16 @@ export function App() {
         <main className="flex-1 overflow-y-auto flex flex-col">
           {errorMsg && (
             <div className="max-w-[960px] w-full mx-auto px-5 sm:px-8 mt-2">
-              <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-red-800">
+              <div className="rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/50 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-red-800 dark:text-red-200">
                 <div className="flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+                  <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" />
                   <span>{errorMsg}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setErrorMsg(null)}
                   aria-label="Dismiss error"
-                  className="rounded-lg p-1 text-red-700 hover:bg-red-100 cursor-pointer"
+                  className="rounded-lg p-1 text-red-700 dark:text-red-300 hover:bg-red-100 dark:hover:bg-red-900/50 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>

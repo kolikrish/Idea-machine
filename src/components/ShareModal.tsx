@@ -114,22 +114,26 @@ export function ShareModal({ open, thread, onClose }: ShareModalProps) {
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 backdrop-blur-[2px] p-3 sm:p-4">
-      <div className="w-full max-w-[540px] max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_24px_64px_rgba(17,24,39,0.18)]">
-        <div className="px-5 py-4 border-b border-[#ECEEF2] flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#F3E8FF] text-[#7C3AED] flex items-center justify-center">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[2px] p-3 sm:p-4">
+      <div className="w-full max-w-[540px] max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#E5E7EB] dark:border-[#252A36] bg-white dark:bg-[#141720] shadow-[0_24px_64px_rgba(17,24,39,0.18)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.65)]">
+        <div className="px-5 py-4 border-b border-[#ECEEF2] dark:border-[#232836] flex items-center justify-between">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-[#F3E8FF] dark:bg-[#7C3AED]/20 text-[#7C3AED] dark:text-[#A78BFA] flex items-center justify-center shrink-0">
               <Share2 className="w-4 h-4" />
             </div>
-            <div>
-              <h2 className="text-[15.5px] font-semibold text-[#111827]">Share Release Kit</h2>
-              <p className="text-[12.5px] text-[#4B5563] truncate max-w-[360px]">{selectedTitle}</p>
+            <div className="min-w-0">
+              <h2 className="text-[15.5px] font-semibold text-[#111827] dark:text-[#F9FAFB]">
+                Share Release Kit
+              </h2>
+              <p className="text-[12.5px] text-[#4B5563] dark:text-[#9CA3AF] truncate max-w-[360px]">
+                {selectedTitle}
+              </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-lg hover:bg-[#F3F4F6] flex items-center justify-center text-[#6B7280] cursor-pointer"
+            className="w-8 h-8 rounded-lg hover:bg-[#F3F4F6] dark:hover:bg-[#1C202B] flex items-center justify-center text-[#6B7280] dark:text-[#9CA3AF] cursor-pointer shrink-0"
             aria-label="Close share modal"
           >
             <X className="w-4 h-4" />
@@ -138,12 +142,12 @@ export function ShareModal({ open, thread, onClose }: ShareModalProps) {
 
         <div className="p-5 space-y-4">
           {/* Option toggle */}
-          <label className="flex items-center justify-between rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3.5 py-2.5 cursor-pointer">
+          <label className="flex items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] dark:border-[#252A36] bg-[#F9FAFB] dark:bg-[#0D0F14] px-3.5 py-2.5 cursor-pointer">
             <div>
-              <span className="text-[13px] font-semibold text-[#111827] block">
+              <span className="text-[13px] font-semibold text-[#111827] dark:text-[#F9FAFB] block">
                 Include all 5 title options
               </span>
-              <span className="text-[12px] text-[#4B5563]">
+              <span className="text-[12px] text-[#4B5563] dark:text-[#9CA3AF]">
                 When off, shares only your currently selected YouTube title + description &amp; hashtags.
               </span>
             </div>
@@ -151,7 +155,7 @@ export function ShareModal({ open, thread, onClose }: ShareModalProps) {
               type="checkbox"
               checked={includeAllTitles}
               onChange={(e) => setIncludeAllTitles(e.target.checked)}
-              className="w-4 h-4 accent-[#7C3AED] cursor-pointer"
+              className="w-4 h-4 accent-[#7C3AED] cursor-pointer shrink-0"
             />
           </label>
 
@@ -165,7 +169,7 @@ export function ShareModal({ open, thread, onClose }: ShareModalProps) {
                   href={channel.href}
                   target={channel.external ? '_blank' : undefined}
                   rel={channel.external ? 'noopener noreferrer' : undefined}
-                  className="group rounded-xl border border-[#E5E7EB] bg-white hover:border-[#C4B5FD] hover:bg-[#FAF5FF]/50 p-3 flex items-center gap-3 transition-all"
+                  className="group rounded-xl border border-[#E5E7EB] dark:border-[#252A36] bg-white dark:bg-[#1A1E29] hover:border-[#C4B5FD] dark:hover:border-[#7C3AED] hover:bg-[#FAF5FF]/50 dark:hover:bg-[#7C3AED]/15 p-3 flex items-center gap-3 transition-all"
                 >
                   <span
                     className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${channel.accent}`}
@@ -173,10 +177,10 @@ export function ShareModal({ open, thread, onClose }: ShareModalProps) {
                     <Icon className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[13.5px] font-semibold text-[#111827] group-hover:text-[#6D28D9]">
+                    <p className="text-[13.5px] font-semibold text-[#111827] dark:text-[#F9FAFB] group-hover:text-[#6D28D9] dark:group-hover:text-[#DDD6FE]">
                       {channel.name}
                     </p>
-                    <p className="text-[12px] text-[#4B5563] truncate">{channel.subtitle}</p>
+                    <p className="text-[12px] text-[#4B5563] dark:text-[#9CA3AF] truncate">{channel.subtitle}</p>
                   </div>
                 </a>
               );
@@ -199,18 +203,22 @@ export function ShareModal({ open, thread, onClose }: ShareModalProps) {
             <button
               type="button"
               onClick={handleDownload}
-              className="flex-1 min-w-[140px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white hover:bg-[#F9FAFB] px-3.5 py-2.5 text-[13px] font-medium text-[#111827] transition-colors cursor-pointer"
+              className="flex-1 min-w-[140px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E5E7EB] dark:border-[#2A3040] bg-white dark:bg-[#1A1E29] hover:bg-[#F9FAFB] dark:hover:bg-[#232836] px-3.5 py-2.5 text-[13px] font-medium text-[#111827] dark:text-[#F3F4F6] transition-colors cursor-pointer"
             >
-              <Download className="w-4 h-4 text-[#4B5563]" />
+              <Download className="w-4 h-4 text-[#4B5563] dark:text-[#9CA3AF]" />
               <span>Download .md</span>
             </button>
 
             <button
               type="button"
               onClick={() => void handleCopy()}
-              className="flex-1 min-w-[140px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0F1117] hover:bg-[#1F2937] px-3.5 py-2.5 text-[13px] font-medium text-white transition-colors cursor-pointer"
+              className="flex-1 min-w-[140px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0F1117] dark:bg-white hover:bg-[#1F2937] dark:hover:bg-[#E5E7EB] px-3.5 py-2.5 text-[13px] font-medium text-white dark:text-[#0F1117] transition-colors cursor-pointer"
             >
-              {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+              {copied ? (
+                <Check className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
+              ) : (
+                <Copy className="w-4 h-4" />
+              )}
               <span>{copied ? 'Copied Text' : 'Copy Text'}</span>
             </button>
           </div>

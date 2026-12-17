@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @font-face {
   font-family: 'GogaTest';
   src: url('./assets/font/GogaTest-Regular.otf') format('opentype');
@@ -33,11 +35,32 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  html.dark,
+  html.dark body {
+    background-color: #09090b;
+    color: #f9fafb;
+  }
+
   .font-display {
     font-family: var(--font-display);
     font-weight: 400;
     letter-spacing: -0.015em;
   }
+}
+
+/* MagicUI AnimatedThemeToggler View Transitions support */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-magicui-theme-vt="active"]::view-transition-new(root) {
+  clip-path: var(--magicui-theme-vt-clip-from, circle(0% at 50% 50%));
+}
+
+html[data-magicui-theme-vt="active"]::view-transition-group(root) {
+  animation-duration: var(--magicui-theme-toggle-vt-duration, 400ms);
 }
 
 @keyframes orb-float {
@@ -83,7 +106,7 @@
   animation: shimmer-sweep 1.8s infinite;
 }
 
-/* Subtle custom scrollbar matching clean light canvas */
+/* Subtle custom scrollbar matching clean light & dark canvas */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -100,4 +123,12 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #d1d5db;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #27272a;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
 }

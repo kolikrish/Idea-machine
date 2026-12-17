@@ -39,9 +39,9 @@ export function MediaStudioPage({
   return (
     <div className="flex-1">
       <div className="max-w-[1260px] mx-auto px-3.5 sm:px-8 pt-2 pb-1">
-        <div className="rounded-2xl border border-[#ECEEF2] bg-[#FAF5FF]/60 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-[13px] text-[#581C87]">
-            <Icon className="w-4 h-4 text-[#7C3AED]" />
+        <div className="rounded-2xl border border-[#ECEEF2] dark:border-[#252A36] bg-[#FAF5FF]/60 dark:bg-[#2E1065]/30 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-[13px] text-[#581C87] dark:text-[#DDD6FE]">
+            <Icon className="w-4 h-4 text-[#7C3AED] dark:text-[#A78BFA]" />
             <span>
               Composer pre-set to <strong>{isSong ? 'Song' : 'Film'}</strong> mode.
             </span>
@@ -52,7 +52,7 @@ export function MediaStudioPage({
               onSelectComposerMode(mediaFilter);
               void navigate('/');
             }}
-            className="rounded-lg bg-[#0F1117] text-white px-3 py-1.5 text-[12.5px] font-medium hover:bg-[#1F2937] cursor-pointer"
+            className="rounded-lg bg-[#0F1117] dark:bg-white text-white dark:text-[#0F1117] px-3 py-1.5 text-[12.5px] font-medium hover:bg-[#1F2937] dark:hover:bg-[#E5E7EB] cursor-pointer"
           >
             Open {isSong ? 'Song' : 'Film'} Composer →
           </button>

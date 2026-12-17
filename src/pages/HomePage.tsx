@@ -56,13 +56,13 @@ export function HomePage({
           <PurpleOrb size="lg" isSpinning={isLoading} />
         </div>
 
-        <h1 className="text-center font-display text-[28px] sm:text-[42px] leading-[1.18] font-normal text-[#111827] mb-5 sm:mb-7">
+        <h1 className="text-center font-display text-[28px] sm:text-[42px] leading-[1.18] font-normal text-[#111827] dark:text-[#F9FAFB] mb-5 sm:mb-7">
           <span className="block">
             {getTimeGreeting()}, {userName}
           </span>
           <span className="block mt-0.5">
             What&apos;s on{' '}
-            <span className="bg-gradient-to-r from-[#8B5CF6] via-[#9333EA] to-[#A855F7] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#8B5CF6] via-[#9333EA] to-[#A855F7] dark:from-[#A78BFA] dark:via-[#C084FC] dark:to-[#E879F9] bg-clip-text text-transparent">
               your mind?
             </span>
           </span>
@@ -86,7 +86,7 @@ export function HomePage({
         />
 
         {isLoading && (
-          <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#DDD6FE] bg-[#FAF5FF] px-3.5 py-1.5 text-[12.5px] font-medium text-[#6D28D9]">
+          <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#DDD6FE] dark:border-[#5B21B6] bg-[#FAF5FF] dark:bg-[#2E1065]/50 px-3.5 py-1.5 text-[12.5px] font-medium text-[#6D28D9] dark:text-[#DDD6FE]">
             <Loader2 className="w-3.5 h-3.5 animate-spin" />
             <span>Crafting YouTube titles, description &amp; hashtags...</span>
           </div>

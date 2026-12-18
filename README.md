@@ -1,79 +1,80 @@
-# Idea Machine — Song & Film YouTube Release Kit
+# Idea Machine
 
-**Idea Machine** is an AI-powered YouTube packaging studio built for musicians, filmmakers, and creators. Given any **song or film concept** (plus optional lyrics, synopsis, or script notes), it uses the **Google Gemini API** (`@google/genai` Interactions API with structured JSON output) to generate a complete, ready-to-publish YouTube Release Kit:
+Idea Machine turns a song, film, or video concept into a YouTube release kit. Enter a prompt, add lyrics or other notes if useful, and the app asks Google Gemini for title options, a description, hashtags, and Studio tags. You can edit the description, pick a title, refine the kit, save it, and copy or share the result.
 
-- **5 Ranked YouTube Title Concepts** — across distinct audience angles (Curiosity Hook, Emotional/Mood, Search/SEO, Cinematic/Story, Minimalist) with live character counters (`Fits mobile` vs `May truncate`).
-- **Copy-Ready & Editable YouTube Description** — structured with an above-the-fold hook, story/context body, and creator credit placeholders.
-- **Hashtags & YouTube Studio Tags** — 8–12 curated `#hashtags` (highlighting the top 3 featured above YouTube titles) plus comma-ready Studio keyword tags.
-- **SEO Chapters Toggle** — optionally includes timestamp chapters, a suggested pinned comment CTA, and a thumbnail hook line.
-- **Live YouTube Preview** — interactive Watch Card preview that updates as you click between generated title options.
-- **Quick Refine & Iterate** — refine any generated kit with 1-click chips or custom follow-up prompts.
-- **Multi-Channel Share & Export** — share directly via **Email**, **WhatsApp**, **Telegram**, **X (Twitter)**, native system share, Markdown (`.md`) download, or clipboard copy.
+## Run it locally
 
----
+You’ll need Node.js and npm, plus a Gemini API key from [Google AI Studio](https://aistudio.google.com/).
 
-## Features & Routes
-
-- `/` — **Studio Home:** Prompt composer with `Attach` (paste notes or upload `.txt` / `.md` / `.srt` / `.lrc`), `Auto / Song / Film` selector, `Writing Styles`, `SEO Chapters` toggle, and starter examples.
-- `/kit/:id` — **Release Kit Workspace:** Full 2-column kit editor, live YouTube preview, refine panel, save/star, regenerate, and share actions.
-- `/recent` — **Recent Ideas (`Ctrl/Cmd + K`):** Searchable history of past generated kits persisted in `localStorage`.
-- `/saved` — **Saved Kits:** Bookmarked release kits.
-- `/songs` & `/films` — **Song Releases & Film Studio:** Filtered views for music vs. film/video kits with quick composer mode switching.
-- **Responsive Design:** Collapsible sidebar rail on desktop (`64px` / `228px`) and slide-over drawer navigation on mobile.
-- **Resilient Gemini Fallback:** Automatically cascades across current Gemini models (`gemini-4-hydrogen`, `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, `gemini-4-neon`) on transient `503` / `429` spikes.
-
----
-
-## Tech Stack
-
-- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4
-- **Routing:** `react-router-dom`
-- **AI SDK:** `@google/genai` (Google Gemini Interactions API with JSON Schema `response_format`)
-- **Icons & Tooling:** `lucide-react`, `oxlint`
-
----
-
-## Project Structure
-
-```text
-src/
-├── assets/font/         # Display & UI fonts
-├── components/          # PromptComposer, ReleaseKitView, SidebarRail, TopHeader, ShareModal, etc.
-├── data/                # Writing styles & starter prompt presets
-├── pages/               # HomePage, KitDetailPage, RecentIdeasPage, SavedKitsPage, MediaStudioPage
-├── services/            # aiService.ts (Gemini integration) & storageService.ts (localStorage)
-├── types/               # TypeScript domain types
-└── utils/               # Share & Markdown kit formatters
-```
-
----
-
-## How to Run Locally
-
-### 1. Prerequisites
-- **Node.js** (v18 or newer) and **npm**
-- A **Google Gemini API key** from [Google AI Studio](https://aistudio.google.com/)
-
-### 2. Install Dependencies
 ```bash
 npm install
 ```
 
-### 3. Configure Environment Variables
-Create a `.env` file in the project root (already ignored by `.gitignore`) and add your Gemini API key:
+Create a `.env` file in the project root:
 
 ```env
-VITE_GEMINI_API_KEY=your_google_gemini_api_key_here
+VITE_GEMINI_API_KEY=your_api_key_here
 ```
 
-### 4. Start the Development Server
+Then start the app:
+
 ```bash
 npm run dev
 ```
-Open [http://localhost:5173/](http://localhost:5173/) in your browser.
 
-### 5. Build & Lint
-```bash
-npm run build   # Type-check with tsc -b and build production bundle with Vite
-npm run lint    # Run Oxlint checks
+Vite prints the local address, usually `http://localhost:5173`. The API key is read by the browser app through Vite’s `VITE_` environment variable support. Don’t use a production key in a publicly accessible client build: this app has no server-side proxy to keep the key secret.
+
+## Using the studio
+
+On Studio Home, enter a topic and choose Auto, Song, or Film. Auto uses a small keyword-based guess as the fallback media type; Gemini also returns its own detected type for the kit. Pick a writing style, and optionally add lyrics, a synopsis, credits, or other context. Context can be pasted or read from a `.txt`, `.md`, `.srt`, or `.lrc` file; uploaded text is capped at 3,500 characters.
+
+The SEO Chapters switch asks Gemini for timestamp chapters, a pinned-comment prompt, and a thumbnail hook in addition to the standard kit. Submit with the arrow button or Enter (Shift+Enter inserts a line break).
+
+The kit page shows five title options, a description, hashtags, Studio tags, and the optional SEO extras. Selecting a title updates the YouTube-style preview. The description is editable in the page. Save a kit with the bookmark button, or use the refine controls to request a new angle or a specific change. Refining replaces the kit content for that saved idea.
+
+Recent Ideas contains generated kits, Saved Kits filters to bookmarked ones, and Song Releases / Film & Video filter by the resolved media type. Use Ctrl+K (Cmd+K on Mac) to open Recent Ideas. Sharing can open email, WhatsApp, Telegram, or X; use the native share sheet where supported, copy the kit text, or download a Markdown file.
+
+## How generation works
+
+`src/App.tsx` owns the current prompt and settings, the list of idea threads, and the handlers that connect pages to services. When a generation starts, `src/services/aiService.ts` builds a system instruction from the media choice, writing style, and SEO setting, then sends the prompt and optional context to Gemini using `@google/genai` Interactions and a JSON schema. The response is parsed and normalized into the app’s `YouTubeKitResult` shape before it is stored as a new thread.
+
+The selected model is tried first. If it fails with a transient overload or rate-limit error (such as 503 or 429), the service waits briefly and tries fallback models, up to three candidates total. Other errors are reported immediately. The model list and fallback order live in `src/services/aiService.ts`.
+
+There is no application server or database. `src/services/storageService.ts` saves threads and preferences in this browser’s `localStorage`; the theme is stored separately under `theme`. Clearing browser storage removes those records. The API key is not stored with a thread. Since the Gemini request comes from the client, the key is included in the client environment and should be treated accordingly.
+
+## Pages
+
+| Path | What it shows |
+| --- | --- |
+| `/` | Prompt composer and starter examples |
+| `/kit/:id` | Generated kit, preview, editing, refining, and sharing |
+| `/recent` | Searchable history of generated kits |
+| `/saved` | Kits marked with the bookmark button |
+| `/songs` | Kits whose resolved media type is song |
+| `/films` | Kits whose resolved media type is film |
+
+## Project layout
+
+```text
+src/
+  App.tsx                    App state, routes, and cross-page actions
+  main.tsx                   React, theme, and router entry point
+  components/                Composer, kit workspace, navigation, dialogs, and UI
+  context/                   Theme context
+  data/                      Writing styles and starter prompts
+  pages/                     Route-level screens
+  services/                  Gemini generation and browser storage
+  types/                     Media, settings, and release-kit types
+  utils/                     Share text and Markdown formatting
 ```
+
+## Commands
+
+```bash
+npm run dev      # Start the Vite development server
+npm run build    # Type-check and build the production assets
+npm run preview  # Serve the production build locally
+npm run lint     # Run Oxlint
+```
+
+See [ARCH.md](ARCH.md) for the component boundaries and request flow.

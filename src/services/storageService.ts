@@ -58,3 +58,4 @@ export function saveSettings(settings: AppSettings): void {
     // Ignore storage quota errors gracefully
   }
 }
+
